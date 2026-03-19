@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const { createRequest, getMyRequests, getAvailableRequests, acceptRequest, updateStatus, ratePickup, getCollectorRequests, getRequest } = require('../controllers/wasteController');
+const { protect, authorize, approvedCollector } = require('../middleware/auth');
+router.use(protect);
+router.post('/request', authorize('user'), createRequest);
+router.get('/my-requests', authorize('user'), getMyRequests);
+router.get('/available', authorize('collector'), approvedCollector, getAvailableRequests);
+router.get('/collector-requests', authorize('collector'), getCollectorRequests);
+router.put('/:id/accept', authorize('collector'), approvedCollector, acceptRequest);
+router.put('/:id/status', authorize('collector'), approvedCollector, updateStatus);
+router.put('/:id/rate', authorize('user'), ratePickup);
+router.get('/:id', getRequest);
+module.exports = router;

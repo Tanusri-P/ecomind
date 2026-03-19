@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { getGameState, completeChallenge, updateChallengeProgress, getLeaderboard } = require('../controllers/gameController');
+const { protect, authorize } = require('../middleware/auth');
+router.use(protect);
+router.get('/state', getGameState);
+router.get('/leaderboard', getLeaderboard);
+router.post('/challenge/:challengeId/complete', authorize('user'), completeChallenge);
+router.put('/challenge/:challengeId/progress', authorize('user'), updateChallengeProgress);
+module.exports = router;

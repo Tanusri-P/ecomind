@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const { getAnalytics, getUsers, updateCollectorApproval, toggleUserStatus, getWasteRequests, createAnnouncement, getAnnouncements } = require('../controllers/adminController');
+const { protect, authorize } = require('../middleware/auth');
+router.use(protect, authorize('admin'));
+router.get('/analytics', getAnalytics);
+router.get('/users', getUsers);
+router.put('/collectors/:id/approval', updateCollectorApproval);
+router.put('/users/:id/status', toggleUserStatus);
+router.get('/waste-requests', getWasteRequests);
+router.post('/announcements', createAnnouncement);
+router.get('/announcements', getAnnouncements);
+module.exports = router;
